@@ -1,0 +1,129 @@
+<!DOCTYPE HTML>
+<!--
+	Forty by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>Unit 7: Security Risk Assessment Report | Alan's ePortfolio</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<a href="index.html" class="logo"><strong>Alan</strong> <span>ePortfolio</span></a>
+						<nav>
+							<a href="#menu">Menu</a>
+						</nav>
+					</header>
+
+				<!-- Menu -->
+					<nav id="menu">
+						<ul class="links">
+							<li><a href="index.html">Home</a></li>
+							<li><a href="launch-into-computing.html">Launch into Computing</a></li>
+							<li><a href="unit7.html">Unit 7: Security Risk Assessment</a></li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main" class="alt">
+
+						<section id="one">
+							<div class="inner">
+								<header class="major">
+									<h1>Unit 7: Security Risk Assessment Report</h1>
+								</header>
+								<p><a href="launch-into-computing.html">Launch into Computing</a> &middot; Unit 7</p>
+
+								<h2>Task</h2>
+								<p>The unit task was to write a 500-word security risk assessment report for a chosen system, using the report template supplied with the module. The scenario chosen is a retail mobile banking application, covering three customer journeys: remote account opening, login and fund transfer.</p>
+
+								<div class="box">
+									<p><strong>Status: first draft.</strong> The report below is a working draft and will be replaced by the final version.</p>
+								</div>
+
+								<hr class="major" />
+
+								<h2>Evidence: the report</h2>
+								<h3>Security Risk Assessment &ndash; Mobile Banking App: Onboarding, Login and Fund Transfer</h3>
+
+								<h4>1. Executive Summary</h4>
+								<p>This report assesses the security risks of a retail mobile banking application across three customer journeys: remote account opening, login and fund transfer. It identifies three principal threats: deepfake attacks on identity verification, real-time phishing of login credentials, and authorised push payment (APP) fraud. Three mitigations are recommended: stronger liveness and injection detection, phishing-resistant multi-factor authentication, and payee verification with transaction monitoring. These controls reduce risk but add friction for genuine customers.</p>
+
+								<h4>2. System/Scenario Overview</h4>
+								<p>A new customer opens an account remotely by photographing an identity document and recording a selfie, which the bank matches through electronic Know Your Customer (eKYC) checks. Returning customers log in with a password or biometric and a one-time passcode, and can then send instant payments. The assets at risk are identity documents, biometric templates, credentials and payment instructions. Trust is divided between the customer's handset, the application and the bank's back-end services.</p>
+
+								<h4>3. Identified Threats &amp; Vulnerabilities</h4>
+								<p><strong>Deepfake identity fraud at onboarding.</strong> An attacker can synthesise a video from one photograph of a victim and pass the facial liveness check, creating an account under a false identity. Li et al. (2022) found that most commercial liveness verification services they tested lacked deepfake detection. The study covered only attackers holding a single image, and vendors may have strengthened their services since.</p>
+								<p><strong>Real-time phishing at login.</strong> A fraudulent site can relay a customer's password and one-time passcode to the genuine service and take over the account. Tolbert et al. (2022) showed that such a relay defeated every phone-based authenticator they tested, and none of the 12 participants noticed the attack. The sample was small and consisted of computing students using an enterprise login, so the result may not generalise to banking customers.</p>
+								<p><strong>APP fraud at transfer.</strong> Customers are manipulated into sending money themselves. Authentication cannot stop this, because the instruction is genuine, and Braithwaite (2024) explains that victims have had limited legal redress. That analysis covers only the United Kingdom and relies on industry data.</p>
+
+								<h4>4. Recommendations</h4>
+								<p>First, onboarding should combine liveness detection with injection-attack detection, encrypt identity data in transit and at rest, and refer high-risk applications to manual review. Detection accuracy varies between demographic groups (Fang et al., 2024), so stricter thresholds may reject some genuine applicants more often than others. Second, one-time passcodes should be replaced with device-bound FIDO2 passkeys, which resist relay attacks. Lassak et al. (2024) report that account recovery, regulation and user friction hinder deployment, although their evidence is 28 interviews, not measurement. Third, transfers should use Confirmation of Payee and risk-based monitoring that delays unusual payments. Braithwaite (2024) warns that fraud may migrate to payment channels left uncovered.</p>
+
+								<h4>5. Conclusion</h4>
+								<p>The three risks are connected: an account opened with a false identity can later receive the proceeds of APP fraud. Layered controls across onboarding, login and transfer are therefore necessary. Because attackers adapt, the assessment should be reviewed regularly.</p>
+
+								<h4>References</h4>
+								<p>Braithwaite, J. (2024) '&lsquo;Authorized Push Payment&rsquo; bank fraud: what does an effective regulatory response look like?', <em>Journal of Financial Regulation</em>, 10(2), pp. 174&ndash;193. Available at: <a href="https://doi.org/10.1093/jfr/fjae006">https://doi.org/10.1093/jfr/fjae006</a>.</p>
+								<p>Fang, M., Yang, W., Kuijper, A., &Scaron;truc, V. and Damer, N. (2024) 'Fairness in face presentation attack detection', <em>Pattern Recognition</em>, 147, 110002.</p>
+								<p>Lassak, L., Pan, E., Ur, B. and Golla, M. (2024) 'Why aren't we using passkeys? Obstacles companies face deploying FIDO2 passwordless authentication', <em>33rd USENIX Security Symposium</em>. Philadelphia, PA, 14&ndash;16 August. USENIX Association, pp. 7231&ndash;7248. Available at: <a href="https://www.usenix.org/system/files/usenixsecurity24-lassak.pdf">https://www.usenix.org/system/files/usenixsecurity24-lassak.pdf</a>.</p>
+								<p>Li, C., Wang, L., Ji, S., Zhang, X., Xi, Z., Guo, S. and Wang, T. (2022) 'Seeing is living? Rethinking the security of facial liveness verification in the deepfake era', <em>31st USENIX Security Symposium</em>. USENIX Association, pp. 2673&ndash;2690. Available at: <a href="https://www.usenix.org/conference/usenixsecurity22/presentation/li-changjiang">https://www.usenix.org/conference/usenixsecurity22/presentation/li-changjiang</a>.</p>
+								<p>Tolbert, M.M., Hess, E.M., Nascimento, M.C., Lei, Y. and Shue, C.A. (2022) 'Exploring phone-based authentication vulnerabilities in single sign-on systems', in <em>Information and Communications Security</em>. Lecture Notes in Computer Science. Cham: Springer, pp. 184&ndash;200. Available at: <a href="https://doi.org/10.1007/978-3-031-15777-6_11">https://doi.org/10.1007/978-3-031-15777-6_11</a>.</p>
+
+								<hr class="major" />
+
+								<h2>Reflection</h2>
+								<!-- PLACEHOLDER: replace each bracketed paragraph with the reflection, following the Gibbs reflective cycle -->
+								<p>[Placeholder: the reflection will be added here, following the Gibbs reflective cycle.]</p>
+								<h4>Description</h4>
+								<p>[To be added: what the task involved and what was done.]</p>
+								<h4>Feelings</h4>
+								<p>[To be added: initial reactions to the task.]</p>
+								<h4>Evaluation</h4>
+								<p>[To be added: what went well and what was difficult.]</p>
+								<h4>Analysis</h4>
+								<p>[To be added: why it went that way, linked to the unit reading.]</p>
+								<h4>Conclusion</h4>
+								<p>[To be added: what was learned.]</p>
+								<h4>Action plan</h4>
+								<p>[To be added: what will be done differently next time.]</p>
+							</div>
+						</section>
+
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<div class="inner">
+							<ul class="icons">
+								<li><a href="https://github.com/allenblade21/eportfolio" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+							</ul>
+							<ul class="copyright">
+								<li>MSc Artificial Intelligence ePortfolio, University of Essex Online</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
+							</ul>
+						</div>
+					</footer>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>

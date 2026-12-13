@@ -47,17 +47,13 @@
 								<h2>Task</h2>
 								<p>The unit task was to write a 500-word security risk assessment report for a chosen system, using the report template supplied with the module. The scenario chosen is a retail mobile banking application, covering three customer journeys: remote account opening, login and fund transfer.</p>
 
-								<div class="box">
-									<p><strong>Status: first draft.</strong> The report below is a working draft and will be replaced by the final version.</p>
-								</div>
-
 								<hr class="major" />
 
 								<h2>Evidence: the report</h2>
 								<h3>Security Risk Assessment &ndash; Mobile Banking App: Onboarding, Login and Fund Transfer</h3>
 
 								<h4>1. Executive Summary</h4>
-								<p>This report assesses the security risks of a retail mobile banking application across three customer journeys: remote account opening, login and fund transfer. It identifies three principal threats: deepfake attacks on identity verification, real-time phishing of login credentials, and authorised push payment (APP) fraud. Three mitigations are recommended: stronger liveness and injection detection, phishing-resistant multi-factor authentication, and payee verification with transaction monitoring. These controls reduce risk but add friction for genuine customers.</p>
+								<p>This report assesses the security risks of a retail mobile banking application across three customer journeys: remote account opening, login and fund transfer. It identifies three principal threats: deepfake attacks on identity verification, real-time phishing of login credentials, and authorised push payment (APP) fraud. Three mitigations are recommended: stronger liveness and injection detection, phishing-resistant multi-factor authentication, and payee verification with transaction, device and behavioural monitoring. These controls reduce risk but add friction for genuine customers.</p>
 
 								<h4>2. System/Scenario Overview</h4>
 								<p>A new customer opens an account remotely by photographing an identity document and recording a selfie, which the bank matches through electronic Know Your Customer (eKYC) checks. Returning customers log in with a password or biometric and a one-time passcode, and can then send instant payments. The assets at risk are identity documents, biometric templates, credentials and payment instructions. Trust is divided between the customer's handset, the application and the bank's back-end services.</p>
@@ -68,7 +64,7 @@
 								<p><strong>APP fraud at transfer.</strong> Customers are manipulated into sending money themselves. Authentication cannot stop this, because the instruction is genuine, and Braithwaite (2024) explains that victims have had limited legal redress. That analysis covers only the United Kingdom and relies on industry data.</p>
 
 								<h4>4. Recommendations</h4>
-								<p>First, onboarding should combine liveness detection with injection-attack detection, encrypt identity data in transit and at rest, and refer high-risk applications to manual review. Detection accuracy varies between demographic groups (Fang et al., 2024), so stricter thresholds may reject some genuine applicants more often than others. Second, one-time passcodes should be replaced with device-bound FIDO2 passkeys, which resist relay attacks. Lassak et al. (2024) report that account recovery, regulation and user friction hinder deployment, although their evidence is 28 interviews, not measurement. Third, transfers should use Confirmation of Payee and risk-based monitoring that delays unusual payments. Braithwaite (2024) warns that fraud may migrate to payment channels left uncovered.</p>
+								<p>First, onboarding should combine liveness and injection-attack detection, encrypt identity data in transit and at rest, and refer high-risk applications to manual review. Detection accuracy varies between demographic groups (Fang et al., 2024), so stricter thresholds may reject some genuine applicants disproportionately. Second, device-bound FIDO2 passkeys, which resist relay attacks, should replace one-time passcodes. Lassak et al. (2024) report that account recovery, regulation and user friction hinder deployment, although their evidence is 28 interviews, not measurement. Third, transfers should use Confirmation of Payee, with monitoring that combines transaction, device-environment and behavioural signals to delay unusual payments. Braithwaite (2024) warns that fraud may migrate to payment channels left uncovered.</p>
 
 								<h4>5. Conclusion</h4>
 								<p>The three risks are connected: an account opened with a false identity can later receive the proceeds of APP fraud. Layered controls across onboarding, login and transfer are therefore necessary. Because attackers adapt, the assessment should be reviewed regularly.</p>
@@ -83,20 +79,21 @@
 								<hr class="major" />
 
 								<h2>Reflection</h2>
-								<!-- PLACEHOLDER: replace each bracketed paragraph with the reflection, following the Gibbs reflective cycle -->
-								<p>[Placeholder: the reflection will be added here, following the Gibbs reflective cycle.]</p>
+								<p>This reflection follows the Gibbs (1988) reflective cycle.</p>
 								<h4>Description</h4>
-								<p>[To be added: what the task involved and what was done.]</p>
+								<p>The task was to produce a 500-word security risk assessment using the module template. I chose a retail mobile banking application and assessed three customer journeys: remote account opening, login and fund transfer. I identified one principal threat for each journey and recommended a control for each.</p>
 								<h4>Feelings</h4>
-								<p>[To be added: initial reactions to the task.]</p>
+								<p>I began with confidence, because my professional work is in electronic Know Your Customer (eKYC) verification. That confidence fell once I started reading. I knew how liveness checks are deployed, but I had never examined the published evidence on how they fail.</p>
 								<h4>Evaluation</h4>
-								<p>[To be added: what went well and what was difficult.]</p>
+								<p>Choosing a familiar scenario worked well, because I could judge whether a recommendation was practical. Applying feedback from an earlier assessment also helped: I relied on peer-reviewed studies and stated the limitation of each one. The word limit was the main difficulty. Three journeys in 500 words left little room for depth, and I did not rank the risks by likelihood and impact.</p>
 								<h4>Analysis</h4>
-								<p>[To be added: why it went that way, linked to the unit reading.]</p>
+								<p>The literature changed my view in two ways. First, I had treated onboarding, login and payment as separate problems. The assessment showed that they are connected, since an account opened under a false identity can later receive the proceeds of fraud. Second, I had assumed that strong authentication protects payments. Authorised push payment fraud defeats it, because the customer gives a genuine instruction. This led me to revise the third recommendation so that monitoring combines transaction, device and behavioural signals.</p>
 								<h4>Conclusion</h4>
-								<p>[To be added: what was learned.]</p>
+								<p>Professional experience helps in selecting a realistic scenario, but it does not replace evidence. I also learned that every control has a cost, such as friction for genuine customers or unequal error rates between demographic groups, and that an assessment should state that cost.</p>
 								<h4>Action plan</h4>
-								<p>[To be added: what will be done differently next time.]</p>
+								<p>In future assessments I will narrow the scope earlier, so that fewer risks can be analysed in more depth. I will also add a simple likelihood and impact rating to justify priorities. Unit 8, on computing and risk, is an opportunity to practise this on the same scenario.</p>
+								<h4>Reference</h4>
+								<p>Gibbs, G. (1988) <em>Learning by Doing: A Guide to Teaching and Learning Methods</em>. Oxford: Further Education Unit, Oxford Polytechnic.</p>
 							</div>
 						</section>
 

@@ -1,0 +1,15 @@
+/* ePortfolio additions to the Forty theme */
+
+/* Menu: unit pages are sub-items of their module */
+#menu ul.links > li.sub > a:not(.button) {
+	border-top: 0;
+	font-size: 0.65em;
+	font-weight: 400;
+	letter-spacing: 0.15em;
+	line-height: 3em;
+}
+
+/* Home: a single module tile spans the full width */
+.tiles article.full {
+	width: 100%;
+}

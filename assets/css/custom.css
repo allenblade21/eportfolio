@@ -13,3 +13,15 @@
 .tiles article.full {
 	width: 100%;
 }
+
+/* Boolean expressions: overline for NOT */
+.ov {
+	border-top: 1px solid currentColor;
+}
+.ov:has(.ov) {
+	padding-top: 4px;
+}
+.derivation {
+	font-family: "Courier New", monospace;
+	line-height: 2;
+}

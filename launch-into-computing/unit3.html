@@ -1,0 +1,156 @@
+<!DOCTYPE HTML>
+<!--
+	Forty by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>Unit 3: Algorithm Analysis and Implementation | Alan's ePortfolio</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="../assets/css/custom.css" />
+		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<a href="../index.html" class="logo"><strong>Alan</strong> <span>ePortfolio</span></a>
+						<nav>
+							<a href="#menu">Menu</a>
+						</nav>
+					</header>
+
+				<!-- Menu -->
+					<nav id="menu">
+						<ul class="links">
+							<li><a href="../index.html">Home</a></li>
+							<li><a href="../launch-into-computing.html">Launch into Computing</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit1.html">Unit 1: Collaborative Learning Discussion</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit2.html">Unit 2: Boolean Logic Tasks</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit3.html">Unit 3: Algorithm Analysis and Implementation</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit5.html">Unit 5: Data Analytics with Python</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit7.html">Unit 7: Security Risk Assessment</a></li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main" class="alt">
+
+						<section id="one">
+<div class="inner">
+<header class="major">
+<h1>Unit 3: Algorithm Analysis and Implementation</h1>
+</header>
+<p><a href="../launch-into-computing.html">Launch into Computing</a> &middot; Unit 3</p>
+
+<h2>Task</h2>
+<p>The task asks for a search algorithm to be implemented in Python, its performance to be measured and graphed, and a 300-word report covering its functionality, its efficiency on small and large datasets, and a comparison with real-world use cases. I implemented binary search and compared it with linear search, with both looking up an ID number in an eKYC watchlist.</p>
+
+<hr class="major" />
+
+<h2>Evidence: code and analysis</h2>
+
+<h3>1. Code</h3>
+<p>The two search functions are below. The full script, <a href="../code/unit3/search_benchmark.py"><code>search_benchmark.py</code></a>, also checks that both functions return the same answers, times them on watchlists of 1,000 to 1,000,000 ID numbers, and draws the graph. It runs with <code>python search_benchmark.py</code> and needs Python 3.8 or later and Matplotlib.</p>
+<pre><code>def linear_search(items, target):
+    &quot;&quot;&quot;Check every element in turn. Works on sorted or unsorted lists.
+    Returns the index of target, or -1 if it is not present.&quot;&quot;&quot;
+    for index, value in enumerate(items):
+        if value == target:
+            return index
+    return -1
+
+
+def binary_search(items, target):
+    &quot;&quot;&quot;Repeatedly halve the search range. The list MUST be sorted.
+    Returns the index of target, or -1 if it is not present.&quot;&quot;&quot;
+    low, high = 0, len(items) - 1
+    while low &lt;= high:
+        mid = (low + high) // 2
+        if items[mid] == target:
+            return mid
+        if items[mid] &lt; target:
+            low = mid + 1       # target can only be in the right half
+        else:
+            high = mid - 1      # target can only be in the left half
+    return -1</code></pre>
+<p>Each watchlist is a sorted list of unique 9-digit ID numbers. Each size gets 100 lookups, half for IDs on the list and half for IDs that are not, which is the realistic mix for screening. A fixed random seed (42) makes the comparison counts repeatable.</p>
+
+<h3>2. Time complexity</h3>
+<p>Binary search runs in O(log n) time and linear search in O(n). The measured comparison counts match the theory almost exactly.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th></th><th>Linear search</th><th>Binary search</th></tr>
+</thead>
+<tbody>
+<tr><td>Best case</td><td>O(1), target is the first element</td><td>O(1), target is the middle element</td></tr>
+<tr><td>Average and worst case</td><td>O(n)</td><td>O(log n)</td></tr>
+<tr><td>Extra memory</td><td>O(1)</td><td>O(1) in this loop version</td></tr>
+<tr><td>Requirement</td><td>None, works on unsorted data</td><td>Data must be sorted first, which costs O(n log n) once</td></tr>
+<tr><td>Expected comparisons at n = 1,000,000</td><td>750,000 for a 50/50 mix of hits and misses</td><td>At most 20</td></tr>
+<tr><td>Measured comparisons at n = 1,000,000</td><td>745,688</td><td>19.5</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Why log n.</strong> Each comparison halves the range still to be searched, so the worst case is the number of halvings needed to reach one element: C<sub>max</sub>(n) = &lfloor;log<sub>2</sub> n&rfloor; + 1, which gives C<sub>max</sub>(1,000,000) = 20.</p>
+<p><strong>Why 0.75n for linear search.</strong> A hit is found halfway through on average (n/2 comparisons), while a miss must check every record (n). With half hits and half misses, the average is 0.75n.</p>
+<p><strong>The hidden cost.</strong> Binary search only works on sorted data. Sorting one million records takes roughly 20 million comparisons, so binary search pays off after about 27 lookups. A screening system that runs thousands of lookups a day recovers that cost almost at once, but a one-off check on an unsorted list is faster with linear search.</p>
+
+<h3>3. Performance graph</h3>
+<p><strong>Figure 1. Time and comparisons per search for seven watchlist sizes.</strong> Linear search time grows in a straight line with the size of the watchlist, while binary search stays flat. Panel A shows measured time per lookup on linear axes. Panel B shows comparisons on a log scale, so both curves are visible: binary search rises only from about 10 to 20 comparisons as the list grows a thousandfold.</p>
+<span class="image fit"><img src="../images/unit3/performance.png" alt="Two line charts comparing linear and binary search for watchlists of 1,000 to 1,000,000 records: measured time per search, and comparisons per search on a log scale" /></span>
+
+<hr class="major" />
+
+<h2>Report: Binary Search versus Linear Search: A Performance Analysis</h2>
+
+<h3>Functionality</h3>
+<p>Binary search finds a value in a sorted list by comparing the target with the middle element and discarding the half that cannot contain it, repeating until the value is found or the range is empty (Cormen et al., 2022). Linear search, by contrast, checks each element in turn and requires no ordering. I implemented both in Python to look up ID numbers in an eKYC watchlist.</p>
+
+<h3>Efficiency for small and large datasets</h3>
+<p>Binary search runs in O(log n) time, whereas linear search runs in O(n). For small datasets the difference is negligible: at 1,000 records, both completed a lookup in well under 0.1 milliseconds. As the watchlist grew, linear search time rose in proportion, reaching about 38 milliseconds per lookup at one million records, while binary search stayed near 0.002 milliseconds. The comparison counts confirmed the theory, since binary search needed at most 20 comparisons at one million records against an average of about 750,000 for linear search.</p>
+
+<h3>Comparison and real-world use cases</h3>
+<p>The advantage of binary search depends on sorted data. Sorting one million records costs roughly 20 million comparisons, so binary search only pays off after about 27 lookups. Linear search therefore remains appropriate for small, unsorted or one-off searches, such as scanning a short list of recent transactions. Binary search suits large, stable collections that are searched repeatedly, and its principle underlies the B-tree indexes used by databases (Cormen et al., 2022).</p>
+<p>In my eKYC experience, however, neither algorithm is sufficient on its own. Exact ID lookups are usually served by hash tables in O(1) average time (Cormen et al., 2022), while name screening requires fuzzy matching, because spellings and transliterations vary. Choosing an algorithm therefore depends on the structure of the data and the question being asked, not on Big-O notation alone.</p>
+<p>(286 words)</p>
+
+<h4>References</h4>
+<p>Cormen, T.H., Leiserson, C.E., Rivest, R.L. and Stein, C. (2022) <em>Introduction to algorithms</em>. 4th edn. Cambridge, MA: MIT Press.</p>
+</div>
+</section>
+
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<div class="inner">
+							<ul class="icons">
+								<li><a href="https://github.com/allenblade21/eportfolio" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+							</ul>
+							<ul class="copyright">
+								<li>MSc Artificial Intelligence ePortfolio, University of Essex Online</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
+							</ul>
+						</div>
+					</footer>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="../assets/js/jquery.min.js"></script>
+			<script src="../assets/js/jquery.scrolly.min.js"></script>
+			<script src="../assets/js/jquery.scrollex.min.js"></script>
+			<script src="../assets/js/browser.min.js"></script>
+			<script src="../assets/js/breakpoints.min.js"></script>
+			<script src="../assets/js/util.js"></script>
+			<script src="../assets/js/main.js"></script>
+
+	</body>
+</html>

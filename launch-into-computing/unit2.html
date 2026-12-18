@@ -1,0 +1,167 @@
+<!DOCTYPE HTML>
+<!--
+	Forty by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>Unit 2: Boolean Logic Tasks | Alan's ePortfolio</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="../assets/css/custom.css" />
+		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<a href="../index.html" class="logo"><strong>Alan</strong> <span>ePortfolio</span></a>
+						<nav>
+							<a href="#menu">Menu</a>
+						</nav>
+					</header>
+
+				<!-- Menu -->
+					<nav id="menu">
+						<ul class="links">
+							<li><a href="../index.html">Home</a></li>
+							<li><a href="../launch-into-computing.html">Launch into Computing</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit1.html">Unit 1: Collaborative Learning Discussion</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit2.html">Unit 2: Boolean Logic Tasks</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit3.html">Unit 3: Algorithm Analysis and Implementation</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit5.html">Unit 5: Data Analytics with Python</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit7.html">Unit 7: Security Risk Assessment</a></li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main" class="alt">
+
+						<section id="one">
+<div class="inner">
+<header class="major">
+<h1>Unit 2: Boolean Logic Tasks</h1>
+</header>
+<p><a href="../launch-into-computing.html">Launch into Computing</a> &middot; Unit 2</p>
+
+<h2>Task</h2>
+<p>The unit sets two tasks. Task A asks for a 400-word reflective report on how Boolean logic is applied in modern computing, supported by academic references. Task B asks for a working logic circuit with a diagram, a truth table and a 200-word explanation.</p>
+
+<hr class="major" />
+
+<h2>Task A: Boolean Logic in Modern Computing: A Reflective Report</h2>
+<p>Boolean logic reduces every decision to true or false and combines conditions with AND, OR and NOT. Shannon (1938) showed that this algebra could describe switching circuits, and it now governs decisions far above the hardware. Before this unit, I regarded it as a programming detail. Researching two applications close to my own work has changed that view.</p>
+
+<h3>Application 1: access control in cloud security</h3>
+<p>Attribute-based access control (ABAC) grants or denies a request by evaluating rules over the attributes of the user, the resource and the environment (Hu et al., 2014). These rules are Boolean expressions. In the NIST example, employees on project A may read file X during office hours, so all three conditions must be true at once. Amazon Web Services applies the same logic at scale: conditions on different keys are combined with AND, alternative values for one key with OR, and a single explicit deny overrides every allow (Amazon Web Services, n.d.a; n.d.b). In Boolean terms, access is granted only if (allow AND NOT deny), and a request that matches no rule is denied by default.</p>
+
+<h3>Application 2: database queries</h3>
+<p>Relational databases select records with WHERE clauses that combine conditions using AND, OR and NOT. Two values, however, are not enough here. Codd (1979) set out how null markers for missing information behave, using a three-valued logic in which a comparison may be true, false or unknown. In current SQL systems, TRUE AND NULL therefore returns NULL, whereas FALSE AND NULL returns FALSE (PostgreSQL Global Development Group, n.d.). A query keeps only the rows whose condition is true, so rows with missing values can disappear from results without warning.</p>
+
+<h3>Reflection</h3>
+<p>Both applications connect directly to my eKYC work. Approval rules followed the same pattern: an application passed only if the document check succeeded AND the liveness check passed AND the applicant was NOT on a watchlist. The difficult cases were missing results, such as a document check that timed out. Without an explicit rule, such an application was neither approved nor rejected, which is the &ldquo;unknown&rdquo; state that SQL formalises. This research has shown me that two-valued logic is the foundation, but reliable systems must also define how unknown values and conflicting rules are resolved, as AWS does by giving deny precedence.</p>
+<p>As a next step, I intend to write access and approval rules as explicit Boolean expressions before implementing them, and to test how each rule behaves when an input is missing.</p>
+<p>(396 words)</p>
+
+<h4>References</h4>
+<p>Amazon Web Services (n.d.a) <em>Conditions with multiple context keys or values</em>. Available at: <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_multi-value-conditions.html">https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_multi-value-conditions.html</a> (Accessed: 6 November 2026).</p>
+<p>Amazon Web Services (n.d.b) <em>How AWS enforcement code logic evaluates requests to allow or deny access</em>. Available at: <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html">https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html</a> (Accessed: 6 November 2026).</p>
+<p>Codd, E.F. (1979) &lsquo;Extending the database relational model to capture more meaning&rsquo;, <em>ACM Transactions on Database Systems</em>, 4(4), pp. 397&ndash;434. Available at: <a href="https://doi.org/10.1145/320107.320109">https://doi.org/10.1145/320107.320109</a>.</p>
+<p>Hu, V.C., Ferraiolo, D., Kuhn, R., Schnitzer, A., Sandlin, K., Miller, R. and Scarfone, K. (2014) <em>Guide to attribute based access control (ABAC) definition and considerations</em>. NIST Special Publication 800-162. Gaithersburg, MD: National Institute of Standards and Technology. Available at: <a href="https://doi.org/10.6028/NIST.SP.800-162">https://doi.org/10.6028/NIST.SP.800-162</a>.</p>
+<p>PostgreSQL Global Development Group (n.d.) <em>PostgreSQL 18 documentation: 9.1 Logical operators</em>. Available at: <a href="https://www.postgresql.org/docs/18/functions-logical.html">https://www.postgresql.org/docs/18/functions-logical.html</a> (Accessed: 6 November 2026).</p>
+<p>Shannon, C.E. (1938) &lsquo;A symbolic analysis of relay and switching circuits&rsquo;, <em>Transactions of the American Institute of Electrical Engineers</em>, 57(12), pp. 713&ndash;723. Available at: <a href="https://doi.org/10.1109/T-AIEE.1938.5057767">https://doi.org/10.1109/T-AIEE.1938.5057767</a>.</p>
+
+<hr class="major" />
+
+<h2>Task B: eKYC decision circuit</h2>
+<p>The circuit turns four electronic Know Your Customer (eKYC) check results into exactly one of three decisions: APPROVE, REVIEW or REJECT. It uses four AND gates and three NOT gates.</p>
+
+<h3>Circuit diagram</h3>
+<p><strong>Figure 1. Logic diagram.</strong> A failed document or liveness check rejects the application. Once both pass, a face mismatch or a risk signal sends it to manual review, and only a clean result is approved.</p>
+<span class="image fit"><img src="../images/unit2/ekyc_circuit_diagram.png" alt="Logic diagram of the eKYC decision circuit: inputs D, L, F and R feed four AND gates and three NOT gates, giving the outputs REJECT, APPROVE and REVIEW" /></span>
+<p><strong>Figure 2. The circuit in Logisim-evolution.</strong> The circuit file is <a href="../code/unit2/ekyc_decision.circ"><code>ekyc_decision.circ</code></a>.</p>
+<span class="image fit"><img src="../images/unit2/ekyc_circuit_logisim.png" alt="Screenshot of the eKYC decision circuit built in Logisim-evolution" /></span>
+
+<h3>Truth table</h3>
+<p>Inputs: D = document verified, L = liveness passed, F = face match, R = risk signal (tampered device or unusual IP address). Exactly one output is 1 in every row.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>D</th><th>L</th><th>F</th><th>R</th><th>APPROVE</th><th>REVIEW</th><th>REJECT</th></tr>
+</thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Boolean derivation</h3>
+<p>REJECT and APPROVE come straight from the table. REVIEW has three rows, which simplify with the complement law, the absorption law and De Morgan&rsquo;s law:</p>
+<p class="derivation">
+REJECT = <span class="ov">D</span> + <span class="ov">L</span> = <span class="ov">DL</span><br />
+APPROVE = DLF<span class="ov">R</span><br />
+REVIEW = DL<span class="ov">F</span>&#8201;<span class="ov">R</span> + DL<span class="ov">F</span>R + DLFR<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= DL<span class="ov">F</span>(<span class="ov">R</span> + R) + DLFR<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= DL(<span class="ov">F</span> + FR)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= DL(<span class="ov">F</span> + R) = DL&#8201;<span class="ov">F<span class="ov">R</span></span>
+</p>
+<p>With K = DL and G = FR&prime;, the three outputs share two terms: APPROVE = KG, REVIEW = KG&prime; and REJECT = K&prime;.</p>
+
+<h3>Explanation</h3>
+<p>The circuit automates the final decision of an electronic Know Your Customer (eKYC) check. It takes four inputs: D (document verified), L (liveness check passed), F (face matches the document photo) and R (risk signal, such as a tampered device or an unusual IP address). Each application receives exactly one of three outputs: APPROVE, REVIEW or REJECT.</p>
+<p>A failed document or liveness check is a strong fraud signal, so REJECT = (DL)&prime;. When both pass, a face mismatch or a risk signal triggers manual review, because poor lighting or an outdated photo can cause false mismatches. Only a clean result is approved automatically.</p>
+<p>Boolean algebra simplified the rules (Harris and Harris, 2022). From the truth table, REVIEW is 1 for DLF&prime;R&prime;, DLF&prime;R and DLFR. The complement law reduces the first two terms to DLF&prime;, and the absorption law (F&prime; + FR = F&prime; + R) gives REVIEW = DL(F&prime; + R). Sharing the terms K = DL and G = FR&prime; reduces the design to four AND gates and three NOT gates: APPROVE = KG, REVIEW = KG&prime; and REJECT = K&prime;. Testing all sixteen input combinations in Logisim-evolution confirmed that exactly one output is 1 in every case.</p>
+<p>(199 words)</p>
+
+<h4>References</h4>
+<p>Harris, S.L. and Harris, D. (2022) <em>Digital design and computer architecture: RISC-V edition</em>. Cambridge, MA: Morgan Kaufmann.</p>
+</div>
+</section>
+
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<div class="inner">
+							<ul class="icons">
+								<li><a href="https://github.com/allenblade21/eportfolio" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+							</ul>
+							<ul class="copyright">
+								<li>MSc Artificial Intelligence ePortfolio, University of Essex Online</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
+							</ul>
+						</div>
+					</footer>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="../assets/js/jquery.min.js"></script>
+			<script src="../assets/js/jquery.scrolly.min.js"></script>
+			<script src="../assets/js/jquery.scrollex.min.js"></script>
+			<script src="../assets/js/browser.min.js"></script>
+			<script src="../assets/js/breakpoints.min.js"></script>
+			<script src="../assets/js/util.js"></script>
+			<script src="../assets/js/main.js"></script>
+
+	</body>
+</html>

@@ -25,3 +25,84 @@
 	font-family: "Courier New", monospace;
 	line-height: 2;
 }
+
+/* ---- Mobile layout ---- */
+
+/* Long titles, links and inline code wrap instead of running off screen */
+header.major {
+	max-width: 100%;
+}
+header.major > :first-child {
+	width: 100%;
+}
+h1, h2, h3, h4, p, li, td, th {
+	overflow-wrap: break-word;
+}
+p a, td a {
+	overflow-wrap: anywhere;
+}
+p code, td code {
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+/* Code blocks scroll sideways inside their own box */
+pre code {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+/* Figures never exceed the screen */
+.image.fit img {
+	height: auto;
+	max-width: 100%;
+}
+
+@media screen and (max-width: 736px) {
+	#main .inner h1 {
+		font-size: 1.6em;
+		line-height: 1.3;
+	}
+	#main .inner h2 {
+		font-size: 1.25em;
+	}
+	#main .inner h3 {
+		font-size: 1.1em;
+	}
+
+	/* Tables: tighter cells, and sideways scroll when still too wide */
+	.table-wrapper table {
+		font-size: 0.85em;
+	}
+	.table-wrapper table th,
+	.table-wrapper table td {
+		padding: 0.5em 0.5em;
+	}
+
+	pre code {
+		font-size: 0.8em;
+		padding: 0.75em 1em;
+	}
+
+	.derivation {
+		font-size: 0.8em;
+		overflow-x: auto;
+		white-space: nowrap;
+	}
+
+	/* Menu: unit links stay readable and easy to tap */
+	#menu ul.links > li.sub > a:not(.button) {
+		font-size: 0.6em;
+		letter-spacing: 0.1em;
+		line-height: 1.6;
+		padding: 0.9em 0;
+	}
+
+	/* Footer text was too faint to read on a phone */
+	#footer .copyright {
+		font-size: 0.75em;
+	}
+	#footer .copyright li {
+		color: rgba(244, 244, 255, 0.5);
+	}
+}

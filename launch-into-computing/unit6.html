@@ -1,0 +1,172 @@
+<!DOCTYPE HTML>
+<!--
+	Forty by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>Unit 6: Spam Classifier with Scikit-learn | Alan's ePortfolio</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="../assets/css/custom.css" />
+		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<a href="../index.html" class="logo"><strong>Alan</strong> <span>ePortfolio</span></a>
+						<nav>
+							<a href="#menu">Menu</a>
+						</nav>
+					</header>
+
+				<!-- Menu -->
+					<nav id="menu">
+						<ul class="links">
+							<li><a href="../index.html">Home</a></li>
+							<li><a href="../launch-into-computing.html">Launch into Computing</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit1.html">Unit 1: Collaborative Learning Discussion</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit2.html">Unit 2: Boolean Logic Tasks</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit3.html">Unit 3: Algorithm Analysis and Implementation</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit4.html">Unit 4: Software Development Methodologies</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit5.html">Unit 5: Data Analytics with Python</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit6.html">Unit 6: Spam Classifier with Scikit-learn</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit7.html">Unit 7: Security Risk Assessment</a></li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main" class="alt">
+
+						<section id="one">
+<div class="inner">
+<header class="major">
+<h1>Unit 6: Spam Classifier with Scikit-learn</h1>
+</header>
+<p><a href="../launch-into-computing.html">Launch into Computing</a> &middot; Unit 6</p>
+
+<h2>Task</h2>
+<p>The task asks for a simple AI model to be implemented with Python and Scikit-learn for a basic prediction task, trained on a public dataset, tested and evaluated, and for a 300-word analysis of the problem, the results and the ethical considerations. I adapted the module&rsquo;s sample spam classifier to a public dataset of text messages.</p>
+
+<hr class="major" />
+
+<h2>Evidence: code and results</h2>
+
+<h3>1. Dataset</h3>
+<p>The dataset is the SMS Spam Collection from the UCI Machine Learning Repository: 5,574 English text messages, of which 747 (13.4%) are spam and 4,827 are genuine (Almeida, G&oacute;mez Hidalgo and Yamakami, 2011). It is published under a CC BY 4.0 licence at <a href="https://doi.org/10.24432/C5CC84">https://doi.org/10.24432/C5CC84</a>. The copy used is <a href="../code/unit6/SMSSpamCollection.tsv"><code>SMSSpamCollection.tsv</code></a>. Each line holds a label (<code>ham</code> or <code>spam</code>), a tab, then the message.</p>
+<p>The messages were collected before 2012 from four sources, according to the dataset&rsquo;s documentation.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Source</th><th>Messages</th><th>Type</th></tr>
+</thead>
+<tbody>
+<tr><td>NUS SMS Corpus, mostly students in Singapore</td><td>3,375</td><td>Genuine</td></tr>
+<tr><td>Grumbletext, a British complaints website</td><td>425</td><td>Spam</td></tr>
+<tr><td>Caroline Tagg&rsquo;s PhD thesis</td><td>450</td><td>Genuine</td></tr>
+<tr><td>SMS Spam Corpus v.0.1 Big</td><td>1,002 genuine and 322 spam</td><td>Both</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2. Code</h3>
+<p>The module provides two samples. <code>spam_classifier.py</code> trains Naive Bayes on five hand-written emails and prints one prediction, and <code>emailClassifier.js</code> flags any message that contains one of five keywords. My version, <a href="../code/unit6/spam_classifier_sms.py"><code>spam_classifier_sms.py</code></a>, keeps the sample&rsquo;s pipeline of word counts followed by multinomial Naive Bayes.</p>
+<pre><code>def build_model():
+    &quot;&quot;&quot;The same pipeline as the sample: word counts, then Naive Bayes.&quot;&quot;&quot;
+    return Pipeline([
+        (&quot;vectorizer&quot;, CountVectorizer()),
+        (&quot;classifier&quot;, MultinomialNB()),
+    ])
+
+# Stratified split: the test set keeps the same share of spam as the whole.
+x_train, x_test, y_train, y_test = train_test_split(
+    data[&quot;message&quot;], data[&quot;spam&quot;], test_size=0.2, stratify=data[&quot;spam&quot;],
+    random_state=SEED)
+
+model = build_model()
+model.fit(x_train, y_train)
+predicted = model.predict(x_test)</code></pre>
+<p>The changes from the sample are these.</p>
+<ul>
+<li>It trains on 4,459 real messages, not five invented ones.</li>
+<li>It holds back 20% of the data (1,115 messages) for testing, with a fixed seed of 42 so the split can be repeated.</li>
+<li>It reports accuracy, precision, recall and F1, not a single prediction.</li>
+<li>It compares the model with two baselines: always answering &ldquo;not spam&rdquo;, and the keyword rule from <code>emailClassifier.js</code> rewritten in Python.</li>
+<li>It repeats the experiment with 5-fold cross-validation and lists the messages the model got wrong.</li>
+</ul>
+<p>It runs with <code>python spam_classifier_sms.py SMSSpamCollection.tsv</code> and needs Python 3.9 or later, Scikit-learn, Pandas and Matplotlib.</p>
+
+<h3>3. Results</h3>
+<p>Naive Bayes caught 90.6% of the spam in the test set while wrongly flagging only 3 of 966 genuine messages.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th></tr>
+</thead>
+<tbody>
+<tr><td>Always &ldquo;not spam&rdquo;</td><td>86.6%</td><td>0%</td><td>0%</td><td>0%</td></tr>
+<tr><td>Keyword rule (sample .js)</td><td>90.9%</td><td>72.4%</td><td>51.0%</td><td>59.8%</td></tr>
+<tr><td>Naive Bayes (this script)</td><td>98.5%</td><td>97.8%</td><td>90.6%</td><td>94.1%</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Figure 1. Confusion matrix for Naive Bayes on the 1,115 test messages.</strong> The model missed 14 spam messages and flagged 3 genuine ones.</p>
+<a class="image fit narrow" href="../images/unit6/confusion_matrix.png"><img src="../images/unit6/confusion_matrix.png" alt="Confusion matrix: 963 true negatives, 3 false positives, 14 false negatives, 135 true positives" /></a>
+<p>Five-fold cross-validation over all 5,574 messages gave a mean accuracy of 98.7%, precision of 97.1%, recall of 93.2% and F1 of 95.1%. The standard deviation of recall across the folds was 1.9 percentage points.</p>
+<p>The three genuine messages flagged as spam were &ldquo;Can u get pic msgs to your phone?&rdquo;, &ldquo;Nokia phone is lovly..&rdquo; and a job-description notice. The missed spam was mostly written like ordinary chat, for example &ldquo;Sorry I missed your call let&rsquo;s talk when you have the time. I&rsquo;m on 07090201529&rdquo;.</p>
+
+<hr class="major" />
+
+<h2>Analysis: A Naive Bayes Spam Classifier: Results, Limits and Ethics</h2>
+
+<h3>The problem</h3>
+<p>Unwanted messages waste time and carry fraud, so a filter must decide automatically whether each message is spam. I adapted the module&rsquo;s sample classifier, which learns from five hand-written emails, to train on the UCI SMS Spam Collection of 5,574 labelled messages (Almeida, Gómez Hidalgo and Yamakami, 2011). The pipeline is unchanged: Scikit-learn counts the words in each message, and a multinomial Naive Bayes model learns which words indicate spam (Pedregosa et al., 2011).</p>
+
+<h3>Results and performance</h3>
+<p>The model was trained on 80% of the data and tested on the remaining 1,115 messages. It reached 98.5% accuracy, 97.8% precision and 90.6% recall. Accuracy alone is misleading, however, because only 13.4% of messages are spam: a model that always answers &ldquo;not spam&rdquo; scores 86.6% while catching nothing. The sample keyword rule caught 51% of spam, so learning from data clearly outperformed fixed rules. Five-fold cross-validation gave similar figures, which suggests the result does not depend on one lucky split. Fourteen spam messages were missed and three genuine messages were flagged. The missed spam used ordinary conversational wording, which a word-count model cannot separate from real chat.</p>
+
+<h3>Limitations and ethical considerations</h3>
+<p>These figures are unlikely to transfer to a live service. Most genuine messages came from Singaporean students and the spam from a British complaints website, all collected before 2012, so the model has learned one community&rsquo;s language and yesterday&rsquo;s scams. Writers of other dialects could be flagged more often. Sap et al. (2019) found this pattern in offensive-language classifiers, although they studied tweets, not spam, so the parallel is an inference. The corpus also contains real private messages, which raises questions of consent. It could be argued that so simple a model is harmless, yet the same weaknesses apply when filters decide at scale. Performance should therefore be reported for each user group and reviewed regularly.</p>
+<p>(298 words)</p>
+
+<h4>References</h4>
+<p>Almeida, T.A. and Hidalgo, J.M.G. (2011) <em>SMS Spam Collection</em> [Dataset]. UCI Machine Learning Repository. Available at: <a href="https://doi.org/10.24432/C5CC84">https://doi.org/10.24432/C5CC84</a> (Accessed: 20 December 2026).</p>
+<p>Almeida, T.A., G&oacute;mez Hidalgo, J.M. and Yamakami, A. (2011) &lsquo;Contributions to the study of SMS spam filtering: new collection and results&rsquo;, <em>Proceedings of the 11th ACM Symposium on Document Engineering (DocEng &rsquo;11)</em>. New York: ACM, pp. 259&ndash;262. Available at: <a href="https://doi.org/10.1145/2034691.2034742">https://doi.org/10.1145/2034691.2034742</a>.</p>
+<p>Pedregosa, F. et al. (2011) &lsquo;Scikit-learn: machine learning in Python&rsquo;, <em>Journal of Machine Learning Research</em>, 12, pp. 2825&ndash;2830.</p>
+<p>Sap, M., Card, D., Gabriel, S., Choi, Y. and Smith, N.A. (2019) &lsquo;The risk of racial bias in hate speech detection&rsquo;, <em>Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics</em>. Florence: ACL, pp. 1668&ndash;1678. Available at: <a href="https://doi.org/10.18653/v1/P19-1163">https://doi.org/10.18653/v1/P19-1163</a>.</p>
+</div>
+</section>
+
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<div class="inner">
+							<ul class="icons">
+								<li><a href="https://github.com/allenblade21/eportfolio" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+							</ul>
+							<ul class="copyright">
+								<li>MSc Artificial Intelligence ePortfolio, University of Essex Online</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
+							</ul>
+						</div>
+					</footer>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="../assets/js/jquery.min.js"></script>
+			<script src="../assets/js/jquery.scrolly.min.js"></script>
+			<script src="../assets/js/jquery.scrollex.min.js"></script>
+			<script src="../assets/js/browser.min.js"></script>
+			<script src="../assets/js/breakpoints.min.js"></script>
+			<script src="../assets/js/util.js"></script>
+			<script src="../assets/js/main.js"></script>
+
+	</body>
+</html>

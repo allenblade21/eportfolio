@@ -106,3 +106,8 @@ pre code {
 		color: rgba(244, 244, 255, 0.5);
 	}
 }
+
+/* Small square figures do not need the full column width */
+.image.fit.narrow {
+	max-width: 30em;
+}

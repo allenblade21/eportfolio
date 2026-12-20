@@ -111,3 +111,12 @@ pre code {
 .image.fit.narrow {
 	max-width: 30em;
 }
+
+/* Unit pages with more than one exercise: each exercise is its own block */
+#main > section.exercise {
+	border-top: solid 6px rgba(212, 212, 255, 0.1);
+}
+#main .inner h5 {
+	font-size: 0.8em;
+	margin-top: 2em;
+}

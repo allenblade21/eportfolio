@@ -1,0 +1,198 @@
+<!DOCTYPE HTML>
+<!--
+	Forty by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>VeKnow: Making CAD Drawing Knowledge Answerable | Alan's ePortfolio</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="../assets/css/custom.css" />
+		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<a href="../index.html" class="logo"><strong>Alan</strong> <span>ePortfolio</span></a>
+						<nav>
+							<a href="#menu">Menu</a>
+						</nav>
+					</header>
+
+				<!-- Menu -->
+					<nav id="menu">
+						<ul class="links">
+							<li><a href="../index.html">Home</a></li>
+							<li><a href="../launch-into-computing.html">Launch into Computing</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit1.html">Unit 1: Collaborative Learning Discussion</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit2.html">Unit 2: Boolean Logic Tasks</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit3.html">Unit 3: Algorithm Analysis and Implementation</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit4.html">Unit 4: Software Development Methodologies</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit5.html">Unit 5: Data Analytics with Python</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit6.html">Unit 6: Spam Classifier with Scikit-learn</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit7.html">Unit 7: Security Risk Assessment</a></li>
+							<li><a href="../case-studies.html">Industry Case Studies</a></li>
+							<li class="sub"><a href="../case-studies/veknow-cad.html">VeKnow: CAD Drawing Knowledge Engine</a></li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main" class="alt">
+
+						<section id="one">
+<div class="inner">
+<p><a href="../case-studies.html">Industry Case Studies</a> &middot; Manufacturing</p>
+<header class="major">
+<h1>Making the Knowledge in CAD Drawings Answerable</h1>
+</header>
+<ul class="case-tags">
+<li class="primary">Manufacturing</li>
+<li>Ontology</li>
+<li>Knowledge graph</li>
+<li>AI agent</li>
+</ul>
+<p class="case-lang">English &middot; <a href="veknow-cad.zh.html" lang="zh-Hans">中文</a></p>
+<p>Volcano Engine&rsquo;s knowledge engine, VeKnow, compiles the 2D drawings, 3D models and bill of materials (BOM) for one assembly into a verifiable assembly knowledge graph. Engineers then ask questions in plain language: look up a dimension, check quantities for production, find a similar past design, or rebuild a 3D model from a 2D drawing. Every answer points back to the original drawing.</p>
+<ul class="actions">
+<li><a href="https://mp.weixin.qq.com/s/Ev46a5hLEmLNykZ710g5rw" class="button primary">Read the original article</a></li>
+</ul>
+
+<figure class="case-figure">
+<img src="../images/case-studies/veknow-cad/fig8b.jpg" alt="CAD workbench: a ribbed bracket rebuilt as a 3D model, with the parsed drawing views on the left and a parameter panel on the right" />
+<figcaption>From 2D views to an exportable 3D model in the VeKnow CAD workbench. Image: Volcano Engine.</figcaption>
+</figure>
+
+<div class="case-grid">
+<div><span class="label">Inputs</span><strong>DWG, DXF, PDF, STEP/STP and BOM</strong></div>
+<div><span class="label">Pipeline</span><strong>Data, information, knowledge, wisdom</strong></div>
+<div><span class="label">3D parsing</span><strong>14 rendered views per part and per model</strong></div>
+<div><span class="label">Outputs</span><strong>Cited answers, BOM roll-ups, STEP and GLB models</strong></div>
+</div>
+
+<hr class="major" />
+
+<h2>The problem: the knowledge sits between files</h2>
+<p>One assembly is spread over 2D drawings, 3D models, PDF prints and a BOM. Even a simple question such as &ldquo;how many pins does this sub-assembly use?&rdquo; means paging through several drawings and tables and comparing them by hand.</p>
+<p>The meaning of a drawing lives in relationships: which view a dimension belongs to, which feature a tolerance points at, which part a BOM line refers to. A part fitted twice must be counted at each position, or quantities come out wrong. Reading drawing images with OCR recovers the text but not these engineering semantics.</p>
+
+<h2>The approach: four stages, with engineering rigour throughout</h2>
+<div class="case-grid steps">
+<div><span class="label">Stage 1</span><strong>Data</strong><p>Read every file. Split 2D drawings by view and extract the title block, BOM and technical notes. From STEP models, extract geometry, assembly levels and manufacturing annotations (PMI).</p></div>
+<div><span class="label">Stage 2</span><strong>Information</strong><p>Anchor every reading to its place on the original drawing, and tell parts that are drawn close together apart from parts that actually touch.</p></div>
+<div><span class="label">Stage 3</span><strong>Knowledge</strong><p>Align files by drawing number, part number, revision and source text, then compile an assembly knowledge graph.</p></div>
+<div><span class="label">Stage 4</span><strong>Wisdom</strong><p>Answer BOM and kitting questions, assembly look-ups and similar-part searches, and drive 2D-to-3D modelling.</p></div>
+</div>
+<figure class="case-figure">
+<a href="../images/case-studies/veknow-cad/fig1.jpg"><img src="../images/case-studies/veknow-cad/fig1.jpg" alt="Four-stage pipeline from engineering files to an answerable knowledge base, with three engineering constraints" /></a>
+<figcaption>The four-stage pipeline and the three constraints that hold throughout it (figure 1 in the source). Image: Volcano Engine.</figcaption>
+</figure>
+
+<h2>The ontology model: objects, links and evidence</h2>
+<div class="case-grid">
+<div><span class="label">Objects</span><p>Assembly, sub-assembly, part instance, BOM line, drawing view and source file.</p></div>
+<div><span class="label">Links</span><p>An assembly contains sub-assemblies and parts; parts may touch; each part instance matches a BOM line; every entity traces back to its source.</p></div>
+<div><span class="label">Constraints</span><p>Instances are never merged. A match without enough evidence is marked &ldquo;to confirm&rdquo;. Engineers review entities and their sources before the graph goes live for questions.</p></div>
+</div>
+<figure class="case-figure">
+<a href="../images/case-studies/veknow-cad/fig4a.jpg"><img src="../images/case-studies/veknow-cad/fig4a.jpg" alt="Object relationships in the assembly knowledge graph" /></a>
+<figcaption>Object relationships in the assembly knowledge graph (figure 4 in the source). Image: Volcano Engine.</figcaption>
+</figure>
+
+<hr class="major" />
+
+<h2>What engineers can now ask</h2>
+
+<div class="case-scenario">
+<div>
+<span class="kicker">Drawing details</span>
+<h3>&ldquo;How deep is the V-groove, and what is the angle between its sides?&rdquo;</h3>
+<p>The answer, 10 mm deep and 40&deg;, comes with a crop of the section view so the engineer can check it against the original drawing at a glance.</p>
+</div>
+<a href="../images/case-studies/veknow-cad/fig5.jpg"><img src="../images/case-studies/veknow-cad/fig5.jpg" alt="Answer with a crop of the section view from the original drawing" /></a>
+</div>
+
+<div class="case-scenario">
+<div>
+<span class="kicker">Assembly look-up</span>
+<h3>&ldquo;Which sub-assembly does this washer sit in, and what does it touch?&rdquo;</h3>
+<p>The graph locates the part instance, its level in the assembly and the parts in contact with it, without switching between general-assembly and sub-assembly drawings.</p>
+</div>
+<a href="../images/case-studies/veknow-cad/fig3.jpg"><img src="../images/case-studies/veknow-cad/fig3.jpg" alt="3D model parsing: multi-view renders beside the extracted assembly structure" /></a>
+</div>
+
+<div class="case-scenario">
+<div>
+<span class="kicker">BOM and kitting</span>
+<h3>&ldquo;This sub-assembly is going into production: which items are needed two per unit, and what are their material grades and standards?&rdquo;</h3>
+<p>The graph and the related documents are queried together, and every line of the answer carries a clickable source. A complete BOM can also be rolled up by assembly level in one request.</p>
+</div>
+<a href="../images/case-studies/veknow-cad/fig6.jpg"><img src="../images/case-studies/veknow-cad/fig6.jpg" alt="Joint graph and document answer listing quantities and material grades with citations" /></a>
+</div>
+
+<div class="case-scenario">
+<div>
+<span class="kicker">Design reuse</span>
+<h3>&ldquo;A belt-conveyor drum, about 85 mm in diameter, with a V-groove, keyed to the shaft&rdquo;</h3>
+<p>Matching past designs are listed with their key parameters and reference drawings, so the team reuses proven work instead of starting from a blank sheet.</p>
+</div>
+<a href="../images/case-studies/veknow-cad/fig7a.jpg"><img src="../images/case-studies/veknow-cad/fig7a.jpg" alt="Similar-part search from a natural-language description" /></a>
+</div>
+
+<div class="case-scenario">
+<div>
+<span class="kicker">2D to 3D</span>
+<h3>A ribbed bracket: &Oslash;75 main bore, 120 mm barrel, two &Oslash;25 mounting holes</h3>
+<p>An agent turns the parsed views and technical notes into a parametric model, constrained by the dimensions on the drawing. Engineers adjust it in plain language, check each dimension in the parameter panel and export to STEP or GLB for change, interference and simulation work.</p>
+</div>
+<a href="../images/case-studies/veknow-cad/fig8a.jpg"><img src="../images/case-studies/veknow-cad/fig8a.jpg" alt="Three orthographic views of the ribbed bracket used as modelling input" /></a>
+</div>
+
+<hr class="major" />
+
+<h2>What this means for your business</h2>
+<div class="case-grid">
+<div><strong>Turn archived drawings into a working asset</strong><p>Years of drawings, models and BOMs become a knowledge base that design, process planning, kitting and quality teams can query every day.</p></div>
+<div><strong>Answers your engineers can verify</strong><p>Every answer cites the drawing it came from, and uncertain links are flagged for review. Engineers stay in control of what the system treats as fact.</p></div>
+<div><strong>Faster from drawing to decision</strong><p>Kitting checks, design reuse and 2D-to-3D modelling move from manual cross-checking across files to a single question, shortening the path from reading a drawing to engineering validation.</p></div>
+<div><strong>Start small, then scale</strong><p>A practical first step is one product line or assembly family with clear drawing and part numbering. The same object, link and review model then extends to further lines and to other records, such as maintenance and supplier data.</p></div>
+</div>
+
+<h2>Source</h2>
+<p class="case-source"><a href="https://mp.weixin.qq.com/s/Ev46a5hLEmLNykZ710g5rw" lang="zh-Hans">火山引擎知识引擎 VeKnow：CAD 图纸里的知识，终于能直接问了</a>, ByteDance Data Platform, 8 December 2026. All figures on this page are from the source article and belong to Volcano Engine.</p>
+</div>
+</section>
+
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<div class="inner">
+							<ul class="icons">
+								<li><a href="https://github.com/allenblade21/eportfolio" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+							</ul>
+							<ul class="copyright">
+								<li>MSc Artificial Intelligence ePortfolio, University of Essex Online</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
+							</ul>
+						</div>
+					</footer>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="../assets/js/jquery.min.js"></script>
+			<script src="../assets/js/jquery.scrolly.min.js"></script>
+			<script src="../assets/js/jquery.scrollex.min.js"></script>
+			<script src="../assets/js/browser.min.js"></script>
+			<script src="../assets/js/breakpoints.min.js"></script>
+			<script src="../assets/js/util.js"></script>
+			<script src="../assets/js/main.js"></script>
+
+	</body>
+</html>

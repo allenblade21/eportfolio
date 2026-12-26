@@ -1,0 +1,130 @@
+<!DOCTYPE HTML>
+<!--
+	Forty by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>Unit 8: Cybersecurity Threat Assessment and Mitigation Plan | Alan's ePortfolio</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="../assets/css/custom.css" />
+		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<a href="../index.html" class="logo"><strong>Alan</strong> <span>ePortfolio</span></a>
+						<nav>
+							<a href="#menu">Menu</a>
+						</nav>
+					</header>
+
+				<!-- Menu -->
+					<nav id="menu">
+						<ul class="links">
+							<li><a href="../index.html">Home</a></li>
+							<li><a href="../launch-into-computing.html">Launch into Computing</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit1.html">Unit 1: Collaborative Learning Discussion</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit2.html">Unit 2: Boolean Logic Tasks</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit3.html">Unit 3: Algorithm Analysis and Implementation</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit4.html">Unit 4: Software Development Methodologies</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit5.html">Unit 5: Data Analytics with Python</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit6.html">Unit 6: Spam Classifier with Scikit-learn</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit7.html">Unit 7: Security Risk Assessment</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit8.html">Unit 8: Threat Assessment and Mitigation Plan</a></li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main" class="alt">
+
+						<section id="one">
+							<div class="inner">
+								<header class="major">
+									<h1>Unit 8: Cybersecurity Threat Assessment and Mitigation Plan</h1>
+								</header>
+								<p><a href="../launch-into-computing.html">Launch into Computing</a> &middot; Unit 8</p>
+
+								<h2>Task</h2>
+								<p>The unit task was to analyse a hypothetical business scenario in which an enterprise faces cybersecurity challenges, carry out a threat assessment, and propose a mitigation plan covering security protocols, encryption and compliance, in a 500-word report that also discusses ethical and legal considerations. The scenario chosen is a cloud-hosted digital bank.</p>
+
+								<hr class="major" />
+
+								<h2>Evidence: the report</h2>
+								<h3>Cybersecurity Threat Assessment and Mitigation Plan: A Cloud-Hosted Digital Bank</h3>
+
+
+								<h4>1. Scenario</h4>
+								<p>Meridian is a hypothetical digital bank with 300 staff and customers in the European Union. Its identity checks, customer database and document store run in the cloud. Staff log in with a password and a two-factor code. The bank keeps identity documents and face scans, so a leak would hurt customers.</p>
+
+								<h4>2. Threats and Vulnerabilities</h4>
+								<p>Table 1 ranks three threats by how likely and how damaging they are, each scored 1 to 5. The scores are my judgement.</p>
+<p><strong>Table 1. Risk ranking (likelihood &times; impact, each 1 to 5)</strong></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Rank</th><th>Threat</th><th>Vulnerability exploited</th><th>Likelihood</th><th>Impact</th><th>Score</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Phishing of staff credentials</td><td>Two-factor codes can be relayed through a fake sign-in page</td><td>4</td><td>4</td><td>16</td></tr>
+<tr><td>2</td><td>Ransomware with data theft</td><td>Flat internal network; backups reachable online</td><td>3</td><td>5</td><td>15</td></tr>
+<tr><td>3</td><td>Cloud storage misconfiguration</td><td>No automated configuration checks</td><td>3</td><td>4</td><td>12</td></tr>
+</tbody>
+</table>
+</div>
+								<p>Phishing comes first because it is common and opens the door to the others. Oz et al. (2022) report that email is ransomware's most common way in. Ransomware does the most damage: some families steal data before locking it and ask for a second payment (Oz et al., 2022), so backups alone cannot stop a leak. Their survey ends in 2020. Continella et al. (2018) found 14% of 240,461 Amazon S3 buckets open to public listing. The data are from 2018, and default settings may have changed since.</p>
+
+								<h4>3. Mitigation Plan</h4>
+								<p><strong>Security protocols.</strong> The bank should replace two-factor codes with FIDO2 security keys, which a fake site cannot pass on. Training alone is not enough: in a 15-month study of over 14,000 employees, Lain, Kostiainen and &Ccaron;apkun (2022) found that voluntary training did not make staff safer, whereas email warnings and staff reporting worked. The study covered one company. Splitting the network with firewalls and giving accounts only the access they need slow ransomware. Tested offline backups help recovery, and automatic checks stop cloud storage being made public.</p>
+								<p><strong>Encryption.</strong> Data should be encrypted with AES-256 when stored and TLS 1.3 when sent, with keys kept in a separate hardware security module. Stolen files cannot be read, making blackmail harder. Encryption does not stop an attacker who logs in with real staff credentials, so strong login comes first.</p>
+								<p><strong>Compliance.</strong> Article 32 of the GDPR lists encryption and resilience as suitable measures, and Article 33 requires breaches to be reported within 72 hours (Regulation (EU) 2016/679). ISO/IEC 27001 provides the risk register and audit cycle. Culot et al. (2021) reviewed 96 studies and found little evidence on what certification achieves, and some firms apply it only on the surface. Certification is a baseline, not proof of security.</p>
+
+								<h4>4. Ethical and Legal Considerations</h4>
+								<p>The bank stays the data controller when a cloud provider handles the data, so it keeps the responsibility. Paying a ransom may fund more crime and break sanctions law, while refusing may keep services down longer; tested backups ease this choice. Phishing tests deceive staff, so policy should mention them and never punish failure. A face cannot be changed after a leak, so deleting face images after checking is an ethical and legal duty.</p>
+
+								<h4>5. Conclusion</h4>
+								<p>The three risks form a chain from stolen logins to locked or leaked data. Strong login, a split network and encryption break it, and compliance rules keep the controls in place.</p>
+
+								<h4>References</h4>
+								<p>Continella, A., Polino, M., Pogliani, M. and Zanero, S. (2018) 'There's a hole in that bucket! A large-scale analysis of misconfigured S3 buckets', <em>Proceedings of the 34th Annual Computer Security Applications Conference (ACSAC '18)</em>. San Juan, PR, 3&ndash;7 December. New York: ACM, pp. 702&ndash;711. Available at: <a href="https://doi.org/10.1145/3274694.3274736">https://doi.org/10.1145/3274694.3274736</a>.</p>
+								<p>Culot, G., Nassimbeni, G., Podrecca, M. and Sartor, M. (2021) 'The ISO/IEC 27001 information security management standard: literature review and theory-based research agenda', <em>The TQM Journal</em>, 33(7), pp. 76&ndash;105. Available at: <a href="https://doi.org/10.1108/TQM-09-2020-0202">https://doi.org/10.1108/TQM-09-2020-0202</a>.</p>
+								<p>Lain, D., Kostiainen, K. and &Ccaron;apkun, S. (2022) 'Phishing in organizations: findings from a large-scale and long-term study', <em>2022 IEEE Symposium on Security and Privacy (SP)</em>. San Francisco, CA, 22&ndash;26 May. IEEE, pp. 842&ndash;859. Available at: <a href="https://doi.org/10.1109/SP46214.2022.9833766">https://doi.org/10.1109/SP46214.2022.9833766</a>.</p>
+								<p>Oz, H., Aris, A., Levi, A. and Uluagac, A.S. (2022) 'A survey on ransomware: evolution, taxonomy, and defense solutions', <em>ACM Computing Surveys</em>, 54(11s), article 238. Available at: <a href="https://doi.org/10.1145/3514229">https://doi.org/10.1145/3514229</a>.</p>
+								<p>Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data (General Data Protection Regulation) (2016) <em>Official Journal of the European Union</em>, L119, pp. 1&ndash;88. Available at: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">https://eur-lex.europa.eu/eli/reg/2016/679/oj</a>.</p>
+							</div>
+						</section>
+
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<div class="inner">
+							<ul class="icons">
+								<li><a href="https://github.com/allenblade21/eportfolio" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+							</ul>
+							<ul class="copyright">
+								<li>MSc Artificial Intelligence ePortfolio, University of Essex Online</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
+							</ul>
+						</div>
+					</footer>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="../assets/js/jquery.min.js"></script>
+			<script src="../assets/js/jquery.scrolly.min.js"></script>
+			<script src="../assets/js/jquery.scrollex.min.js"></script>
+			<script src="../assets/js/browser.min.js"></script>
+			<script src="../assets/js/breakpoints.min.js"></script>
+			<script src="../assets/js/util.js"></script>
+			<script src="../assets/js/main.js"></script>
+
+	</body>
+</html>

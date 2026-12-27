@@ -117,6 +117,27 @@
 								<p>In future assessments I will state clearly which threats are in scope and which are left out, and I will plan a date to review the list.</p>
 								<h4>Reference</h4>
 								<p>Gibbs, G. (1988) <em>Learning by Doing: A Guide to Teaching and Learning Methods</em>. Oxford: Further Education Unit, Oxford Polytechnic.</p>
+
+								<hr class="major" />
+
+								<h2>Appendix A: From Defence in Depth to Agent Security: A Map of the Security Tool Landscape</h2>
+								<h4>Purpose</h4>
+								<p>The reflection above concluded that a list of threats cannot be complete. This appendix records how I followed that point up. Starting from the six defence tools named in the unit Lecturecast, I mapped how the tools relate to one another and how the industry is extending them. The two figures are my own synthesis and are not taken from a single source.</p>
+								<h4>Figure A1: the traditional layers</h4>
+								<a class="image fit" href="../images/unit8/figure-a1-security-tools-map.png"><img src="../images/unit8/figure-a1-security-tools-map.png" alt="Figure A1. Defence-in-depth map of security tools across five layers, with a table of what each tool does against five types of attack" /></a>
+								<p><em>Figure A1. Defence-in-depth map of security tools (author's own). Select the image to open it at full size.</em></p>
+								<p>Figure A1 arranges the tools in the order in which an attack meets them: perimeter, network, identity, endpoint and data. Three points stand out. First, no single tool covers all five attack types, so the layers depend on one another. Second, prevention sits mainly at the perimeter and identity layers, whereas detection sits in the network and on the endpoint, and every response passes through the SIEM and the security operations team. Third, patch management stops attacks on published vulnerabilities, but nothing in the figure prevents a zero-day exploit; segmentation, least privilege and backups only limit the damage.</p>
+								<h4>Figure A2: Zero Trust and agent security</h4>
+								<a class="image fit" href="../images/unit8/figure-a2-zero-trust-agent-security.png"><img src="../images/unit8/figure-a2-zero-trust-agent-security.png" alt="Figure A2. Zero Trust and an agent security layer placed over the five traditional layers, with a table of vendor products by function" /></a>
+								<p><em>Figure A2. Zero Trust and agent security over the traditional layers (author's own). Select the image to open it at full size.</em></p>
+								<p>Figure A2 adds two developments. Zero Trust is a principle that applies in every layer and is not a layer of its own: no request is trusted because of where it comes from, and each one is checked against identity and device state (Rose <em>et al.</em>, 2020). AI agents then add a new kind of actor. An agent chooses its own actions and calls tools, which creates risks such as goal hijacking and tool misuse (OWASP GenAI Security Project, 2025). Part B of the figure shows that cloud and security vendors in both China and the West are building the same functions for agents (guardrails, a gateway for tool calls, a separate agent identity, runtime monitoring and an inventory) on top of their existing products.</p>
+								<h4>What I take from this</h4>
+								<p>The industry appears to respond to new threats by adding a layer and reusing what exists, not by replacing earlier tools. This matches the conclusion of the reflection: because AI changes both the methods of attack and the methods of verification, defence is organised so that the failure of one control is contained by another.</p>
+								<h4>Limitations</h4>
+								<p>The vendor rows in Figure A2 come from vendors' own pages and launch reports from 2026. That material is promotional and has not been tested independently. Several entries, marked in the figure, could not be checked against an official page. Placing a product in one cell is my judgement, and many products span several cells. Both figures describe the position in December 2026 and will date quickly.</p>
+								<h4>References</h4>
+								<p>OWASP GenAI Security Project (2025) <em>OWASP Top 10 for Agentic Applications</em>. Available at: <a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/">https://genai.owasp.org/top-10-for-agentic-applications-2026/</a> (Accessed: 27 December 2026).</p>
+								<p>Rose, S., Borchert, O., Mitchell, S. and Connelly, S. (2020) <em>Zero Trust Architecture</em>. NIST Special Publication 800-207. Gaithersburg, MD: National Institute of Standards and Technology. Available at: <a href="https://doi.org/10.6028/NIST.SP.800-207">https://doi.org/10.6028/NIST.SP.800-207</a>.</p>
 							</div>
 						</section>
 

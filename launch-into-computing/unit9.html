@@ -1,0 +1,138 @@
+<!DOCTYPE HTML>
+<!--
+	Forty by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>Unit 9: Disaster Recovery Plan Development | Alan's ePortfolio</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="../assets/css/custom.css" />
+		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<a href="../index.html" class="logo"><strong>Alan</strong> <span>ePortfolio</span></a>
+						<nav>
+							<a href="#menu">Menu</a>
+						</nav>
+					</header>
+
+				<!-- Menu -->
+					<nav id="menu">
+						<ul class="links">
+							<li><a href="../index.html">Home</a></li>
+							<li><a href="../launch-into-computing.html">Launch into Computing</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit1.html">Unit 1: Collaborative Learning Discussion</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit2.html">Unit 2: Boolean Logic Tasks</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit3.html">Unit 3: Algorithm Analysis and Implementation</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit4.html">Unit 4: Software Development Methodologies</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit5.html">Unit 5: Data Analytics with Python</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit6.html">Unit 6: Spam Classifier with Scikit-learn</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit7.html">Unit 7: Security Risk Assessment</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit8.html">Unit 8: Threat Assessment and Mitigation Plan</a></li>
+							<li class="sub"><a href="../launch-into-computing/unit9.html">Unit 9: Disaster Recovery Plan</a></li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main" class="alt">
+
+						<section id="one">
+							<div class="inner">
+								<header class="major">
+									<h1>Unit 9: Disaster Recovery Plan Development</h1>
+								</header>
+								<p><a href="../launch-into-computing.html">Launch into Computing</a> &middot; Unit 9</p>
+
+								<h2>Task</h2>
+								<p>The unit task was to develop a disaster recovery plan (DRP) for a hypothetical cloud-based e-commerce platform: to identify the risks and their potential impact, to propose a recovery strategy with suitable tools, and to present the plan in a 500-word report that also discusses ethical, legal and professional considerations.</p>
+
+								<hr class="major" />
+
+								<h2>Evidence: the report</h2>
+								<h3>Disaster Recovery Plan for a Cloud-Based E-Commerce Platform</h3>
+
+								<h4>1. Scenario and scope</h4>
+								<p>Harbourlane is a hypothetical online retailer serving UK and EU customers. Its whole system runs in one public-cloud region. The plan covers technology recovery only; staff and supplier continuity are out of scope, although Sahebjamnia, Torabi and Mansouri (2015) argue both should be planned together.</p>
+
+								<h4>2. Risks and potential impact</h4>
+								<p>Table 1 ranks three risks. Gunawi <em>et al.</em> (2016) analysed 597 publicly reported outages across 32 cloud services and found that upgrades, network faults and software bugs were the most common known causes, ahead of power failures and natural disasters. The ranking is indicative: 355 outages had no disclosed cause.</p>
+								<p><strong>Table 1. Risks, impact and priority (priority is the author's judgement)</strong></p>
+								<div class="table-wrapper">
+								<table>
+								<thead>
+								<tr><th>Risk</th><th>Example</th><th>Potential impact</th><th>Priority</th></tr>
+								</thead>
+								<tbody>
+								<tr><td>Regional outage or provider fault</td><td>Network or control-plane failure across the region</td><td>Whole system offline; sales lost for every hour of downtime</td><td>High</td></tr>
+								<tr><td>Ransomware or destructive attack</td><td>System data and online backups encrypted</td><td>Downtime, data loss and a personal-data breach</td><td>High</td></tr>
+								<tr><td>Faulty deployment or configuration</td><td>Failed upgrade corrupts order records</td><td>Partial outage and inconsistent data</td><td>Medium</td></tr>
+								</tbody>
+								</table>
+								</div>
+
+								<h4>3. Recovery strategy</h4>
+								<p>Alhazmi and Malaiya (2013) argue that recovery targets should balance the cost of a recovery option against the cost of downtime and data loss. The whole system therefore receives a recovery time objective (RTO) of one hour and a recovery point objective (RPO) of five minutes.</p>
+								<ol>
+									<li><strong>Detect and declare.</strong> The incident lead declares a disaster against written criteria.</li>
+									<li><strong>Contain.</strong> After an attack, compromised accounts are isolated first, so that recovery does not restore the intruder.</li>
+									<li><strong>Fail over.</strong> Replicated servers are launched in a second region with AWS Elastic Disaster Recovery, which replicates continuously and supports point-in-time recovery (Amazon Web Services, no date). DNS is redirected.</li>
+									<li><strong>Restore data.</strong> The last clean recovery point is chosen. Offline Bacula backups in a separate account are the last resort. Integrity is checked with checksums and by reconciling orders against payment-provider records.</li>
+									<li><strong>Communicate.</strong> Customers, the payment provider and, where required, the regulator are informed.</li>
+									<li><strong>Fail back and review.</strong> Lessons update the plan.</li>
+								</ol>
+								<p>A fully active second region would avoid failover but cost far more; a warm standby is proportionate. The plan is rehearsed twice a year, because Gunawi <em>et al.</em> (2016) show that outages often persist when failover or backups themselves fail. Each step has a named owner, since risk management easily becomes a box-checking exercise (Jankensg&aring;rd and Kapstad, 2021).</p>
+
+								<h4>4. Legal, ethical and professional considerations</h4>
+								<p>Article 32 of the GDPR requires the ability to restore availability and access to personal data in a timely manner, and regular testing of that ability (European Parliament and Council, 2016). The standby region must stay within lawful data-transfer boundaries, and a breach must be reported within 72 hours. Ethically, the firm should tell customers honestly what was lost, and restoring from clean backups, one of the ransomware defences surveyed by Oz <em>et al.</em> (2022), avoids funding criminals through ransom payments. Professionally, engineers should report drill results accurately.</p>
+
+								<h4>5. Limitations</h4>
+								<p>Gunawi <em>et al.</em> (2016) rely on public reports, Alhazmi and Malaiya (2013) predate managed recovery services, and the vendor states that its service facilitates, not guarantees, low RTO and RPO. All targets must be validated in drills.</p>
+
+								<h4>References</h4>
+								<p>Alhazmi, O.H. and Malaiya, Y.K. (2013) 'Evaluating disaster recovery plans using the cloud', <em>2013 Proceedings Annual Reliability and Maintainability Symposium (RAMS)</em>. Orlando, FL, 28 to 31 January. IEEE, pp. 1&ndash;6. Available at: <a href="https://doi.org/10.1109/RAMS.2013.6517700">https://doi.org/10.1109/RAMS.2013.6517700</a></p>
+								<p>Amazon Web Services (no date) <em>AWS Elastic Disaster Recovery FAQs</em>. Available at: <a href="https://aws.amazon.com/disaster-recovery/faqs/">https://aws.amazon.com/disaster-recovery/faqs/</a> (Accessed: 26 December 2026).</p>
+								<p>European Parliament and Council of the European Union (2016) <em>Regulation (EU) 2016/679 (General Data Protection Regulation)</em>. Available at: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">https://eur-lex.europa.eu/eli/reg/2016/679/oj</a> (Accessed: 26 December 2026).</p>
+								<p>Gunawi, H.S., Hao, M., Suminto, R.O., Laksono, A., Satria, A.D., Adityatama, J. and Eliazar, K.J. (2016) 'Why does the cloud stop computing? Lessons from hundreds of service outages', <em>Proceedings of the Seventh ACM Symposium on Cloud Computing (SoCC '16)</em>. New York: ACM, pp. 1&ndash;16. Available at: <a href="https://doi.org/10.1145/2987550.2987583">https://doi.org/10.1145/2987550.2987583</a></p>
+								<p>Jankensg&aring;rd, H. and Kapstad, P. (2021) <em>Empowered Enterprise Risk Management: Theory and Practice</em>. Newark: John Wiley &amp; Sons.</p>
+								<p>Oz, H., Aris, A., Levi, A. and Uluagac, A.S. (2022) 'A survey on ransomware: evolution, taxonomy, and defense solutions', <em>ACM Computing Surveys</em>, 54(11s), pp. 1&ndash;37. Available at: <a href="https://doi.org/10.1145/3514229">https://doi.org/10.1145/3514229</a></p>
+								<p>Sahebjamnia, N., Torabi, S.A. and Mansouri, S.A. (2015) 'Integrated business continuity and disaster recovery planning: towards organizational resilience', <em>European Journal of Operational Research</em>, 242(1), pp. 261&ndash;273. Available at: <a href="https://doi.org/10.1016/j.ejor.2014.09.055">https://doi.org/10.1016/j.ejor.2014.09.055</a></p>
+							</div>
+						</section>
+
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<div class="inner">
+							<ul class="icons">
+								<li><a href="https://github.com/allenblade21/eportfolio" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+							</ul>
+							<ul class="copyright">
+								<li>MSc Artificial Intelligence ePortfolio, University of Essex Online</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
+							</ul>
+						</div>
+					</footer>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="../assets/js/jquery.min.js"></script>
+			<script src="../assets/js/jquery.scrolly.min.js"></script>
+			<script src="../assets/js/jquery.scrollex.min.js"></script>
+			<script src="../assets/js/browser.min.js"></script>
+			<script src="../assets/js/breakpoints.min.js"></script>
+			<script src="../assets/js/util.js"></script>
+			<script src="../assets/js/main.js"></script>
+
+	</body>
+</html>
